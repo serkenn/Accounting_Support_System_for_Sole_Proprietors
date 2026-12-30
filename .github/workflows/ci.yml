@@ -15,7 +15,11 @@ jobs:
         with:
           fetch-depth: 0        # コミットメッセージの検査に履歴が要る
       - uses: astral-sh/setup-uv@v7
-      - run: uv sync --extra dev
+        with:
+          # docker/Dockerfile.ingest のイメージと同じ版で試す。上げるときは両方そろえる
+          python-version: "3.15"
+      # ingest も入れる。入れないと投入 API の試験が skip され、イメージの中身が未検証になる
+      - run: uv sync --extra dev --extra ingest
       - name: lint
         run: |
           uv run ruff check .
