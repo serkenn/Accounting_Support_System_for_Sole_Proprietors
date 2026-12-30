@@ -14,7 +14,7 @@
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "react-router-dom": "^7.18.8",
-    "recharts": "^2.12.7"
+    "recharts": "^3.11.3"
   },
   "devDependencies": {
     "@digital-go-jp/design-tokens": "^2.1.0",
