@@ -43,3 +43,30 @@ jobs:
       # 本命はローカルの pre-commit（第13部 §6.1）。
       - name: check-public-safe
         run: uv run shiwake check-public-safe --root . --exclude LICENSE
+
+  web:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+      - name: build
+        run: npm run build
+      - name: test
+        run: npm test
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: web image
+        run: docker build -f docker/Dockerfile.web -t shiwake-web:ci .
+      - name: ingest image
+        run: docker build -f docker/Dockerfile.ingest -t shiwake-ingest:ci .
