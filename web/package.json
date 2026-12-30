@@ -18,7 +18,7 @@
   },
   "devDependencies": {
     "@digital-go-jp/design-tokens": "^2.1.0",
-    "@digital-go-jp/tailwind-theme-plugin": "^1.0.1",
+    "@digital-go-jp/tailwind-theme-plugin": "^2.0.0",
     "@testing-library/jest-dom": "^6.6.2",
     "@testing-library/react": "^16.3.3",
     "@types/node": "^26.6.12",
