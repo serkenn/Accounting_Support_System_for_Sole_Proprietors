@@ -4,7 +4,7 @@
 #   元帳（/srv/ledger）も原本（/srv/files）も渡さない。
 #   マウントの範囲がそのままセキュリティ境界である（§8 S10）。
 
-FROM python:3.12-slim AS build
+FROM python:3.15-slim AS build
 WORKDIR /app
 COPY --from=ghcr.io/astral-sh/uv:latest /uv /usr/local/bin/uv
 
@@ -13,7 +13,7 @@ COPY pyproject.toml uv.lock README.md LICENSE ./
 COPY src/ ./src/
 RUN uv sync --frozen --no-dev --extra ingest
 
-FROM python:3.12-slim
+FROM python:3.15-slim
 # non-root で動かす（S16）。uid は compose 側と揃える
 RUN useradd --uid 10001 --create-home --shell /usr/sbin/nologin app
 WORKDIR /app
